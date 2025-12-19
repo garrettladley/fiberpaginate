@@ -42,10 +42,10 @@ func FromContext(c fiber.Ctx) (*PageInfo, bool) {
 }
 
 // FromContextSafe returns the PageInfo from the context.
-// If there is no PageInfo in the context, a default PageInfo is returned and the boolean is true.
+// If there is fiber ctx is nil or PageInfo nil in the context, return nil
 func FromContextSafe(c fiber.Ctx) (*PageInfo, bool) {
 	if c == nil || c.Locals(PageInfoKey) == nil {
-		return NewPageInfo(ConfigDefault.DefaultPage, ConfigDefault.DefaultLimit), true
+		return nil, false
 	}
 	return FromContext(c)
 }
